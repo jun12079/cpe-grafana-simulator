@@ -1,0 +1,43 @@
+services:
+  # --- MySQL ---
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: mysecretpassword
+      MYSQL_DATABASE: cpe_monitoring
+      TZ: Asia/Taipei # 設定時區，確保 NOW() 是本地時間
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+    command: --event-scheduler=ON
+
+  # --- Grafana ---
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana-server
+    restart: always
+    environment:
+      TZ: Asia/Taipei # 設定時區
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+
+  # --- PhpMyAdmin ---
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin-ui
+    restart: always
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: mysecretpassword
+      TZ: Asia/Taipei # 設定時區
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql

@@ -1,0 +1,14 @@
+apiVersion: 1
+
+providers:
+  - name: 'CPE Dashboard'
+    orgId: 1
+    folder: ''
+    type: file
+    # 允許在 UI 上刪除 (此設定僅限由UI建立的儀表板)
+    disableDeletion: false
+    # 允許在 UI 上編輯並儲存變更 (此設定僅限由UI建立的儀表板)
+    allowUiUpdates: true
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards
